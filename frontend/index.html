@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>IntellectReader - Pixel Edition</title>
+    <link rel="icon" type="image/png" href="app_icon.ico" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <div class="app-container">
+      <header class="app-header">
+        <h1>🧠 IntellectReader</h1>
+        <div class="header-controls">
+          <button
+            id="themeToggle"
+            class="theme-toggle"
+            title="Переключить тему"
+          >
+            🌙
+          </button>
+          <button id="analyticsBtn" class="analytics-btn" title="Аналитика">
+            📈
+          </button>
+        </div>
+      </header>
+
+      <!-- Вкладки -->
+      <div class="tabs">
+        <button class="tab active" data-tab="search">🔍 Поиск</button>
+        <button class="tab" data-tab="favorites">🔖 Избранное</button>
+        <button class="tab" data-tab="history">📜 История</button>
+      </div>
+
+      <!-- Вкладка Поиск -->
+      <div id="searchTab" class="tab-content active">
+        <div class="search-section">
+          <div class="input-area">
+            <input
+              type="text"
+              id="keyword"
+              placeholder="Например: Принципы ООП"
+            />
+            <select id="mode">
+              <option value="short">Кратко</option>
+              <option value="detailed">Подробно</option>
+            </select>
+            <button id="btnSearch">Поиск</button>
+          </div>
+
+          <div id="output" class="output hidden">
+            <div class="article-header">
+              <h2 id="title"></h2>
+              <div class="article-actions">
+                <button
+                  id="addFavoriteBtn"
+                  class="btn-icon"
+                  title="Добавить в избранное"
+                >
+                  🔖
+                </button>
+                <button
+                  id="openInBrowserBtn"
+                  class="btn-icon"
+                  title="Открыть в браузере"
+                >
+                  🔗
+                </button>
+              </div>
+            </div>
+            <div id="sourceLink" class="source-link hidden"></div>
+            <div id="text" class="article-text"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Вкладка Избранное -->
+      <div id="favoritesTab" class="tab-content">
+        <div class="favorites-section">
+          <div class="section-header">
+            <h2>🔖 Избранное</h2>
+            <div class="filters">
+              <select id="categoryFilter">
+                <option value="Все">Все категории</option>
+              </select>
+            </div>
+          </div>
+          <div id="favoritesList" class="favorites-list"></div>
+        </div>
+      </div>
+
+      <!-- Вкладка История -->
+      <div id="historyTab" class="tab-content">
+        <div class="history-section">
+          <div class="section-header">
+            <h2>📜 История поиска</h2>
+            <button id="clearHistoryBtn" class="btn-secondary">
+              Очистить историю
+            </button>
+          </div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+      </div>
+
+      <!-- Модальное окно для категории -->
+      <div id="categoryModal" class="modal hidden">
+        <div class="modal-content">
+          <h3>Выберите категорию</h3>
+          <div id="categoryOptions" class="category-options"></div>
+          <div class="modal-actions">
+            <button id="cancelCategoryBtn" class="btn-secondary">Отмена</button>
+            <button id="saveCategoryBtn" class="btn-primary">Сохранить</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Модальное окно аналитики -->
+      <div id="analyticsModal" class="modal hidden">
+        <div class="modal-content">
+          <h3>📈 Аналитика</h3>
+          <div id="analyticsContent" class="analytics-content"></div>
+          <div class="modal-actions">
+            <button id="closeAnalyticsBtn" class="btn-primary">Закрыть</button>
+          </div>
+        </div>
+      </div>
+    </div>
+    <script src="script.js"></script>
+  </body>
+</html>
