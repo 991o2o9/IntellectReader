@@ -18,7 +18,8 @@
 
 ## 🖼️ Screenshots
 
-The app features a **unique pixelated retro-game interface** combined with modern UX and smooth transitions.
+![alt text](image-1.png)
+![alt text](image.png)
 
 ## 📋 Requirements
 
